@@ -1,1 +1,418 @@
 
+/* =====================================
+   MEL SERVICES LIVRAISON
+   Designed by GODZYA GROUP
+===================================== */
+
+:root {
+    --orange: #ff7900;
+    --black: #080808;
+    --dark: #111111;
+    --white: #ffffff;
+    --grey: #b8b8b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* HEADER */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 6%;
+    background: #080808;
+    border-bottom: 1px solid #292929;
+}
+
+.brand img {
+    width: 105px;
+    display: block;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navigation a {
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navigation a:hover,
+.navigation a.active {
+    color: var(--orange);
+}
+
+.navigation .nav-button {
+    background: var(--orange);
+    color: var(--black);
+    padding: 12px 24px;
+    border-radius: 6px;
+}
+
+.navigation .nav-button:hover {
+    background: var(--white);
+    color: var(--black);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 8%;
+    background-color: #171717;
+    background-image: url("hero.jpg");
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,0.95) 0%,
+        rgba(0,0,0,0.75) 45%,
+        rgba(0,0,0,0.15) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(46px, 7vw, 88px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 span,
+.services-preview h2 span {
+    color: var(--orange);
+}
+
+.hero p {
+    max-width: 560px;
+    color: #dddddd;
+    font-size: 17px;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* BUTTONS */
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 15px 26px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--orange);
+    color: var(--black);
+    border: 1px solid var(--orange);
+}
+
+.btn-primary:hover {
+    background: var(--white);
+    border-color: var(--white);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    color: var(--white);
+    border: 1px solid #777777;
+}
+
+.btn-secondary:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+    transform: translateY(-3px);
+}
+
+/* SERVICES */
+
+.services-preview {
+    padding: 100px 8%;
+    text-align: center;
+    background: var(--black);
+}
+
+.section-label {
+    color: var(--orange);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.services-preview h2 {
+    font-size: clamp(32px, 5vw, 50px);
+    line-height: 1.2;
+    margin: 15px 0 45px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.service-card {
+    padding: 45px 28px;
+    background: linear-gradient(
+        145deg, #191919, #101010
+    );
+    border: 1px solid #292929;
+    border-radius: 14px;
+    transition: 0.35s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--orange);
+    box-shadow: 0 12px 35px rgba(255,121,0,0.1);
+}
+
+.service-icon {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.service-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: var(--grey);
+    font-size: 15px;
+}
+
+/* CALL TO ACTION */
+
+.cta-section {
+    text-align: center;
+    padding: 80px 8%;
+    background: radial-gradient(
+        ellipse at center,
+        #35200d,
+        #111111 75%
+    );
+    border-top: 1px solid #30251a;
+    border-bottom: 1px solid #30251a;
+}
+
+.cta-section h2 {
+    font-size: clamp(28px, 5vw, 45px);
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.cta-section p {
+    color: var(--grey);
+    margin-bottom: 28px;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #050505;
+    padding: 45px 6%;
+    text-align: center;
+}
+
+.footer img {
+    width: 140px;
+    margin-bottom: 15px;
+}
+
+.footer p {
+    font-size: 13px;
+    color: var(--grey);
+    margin-bottom: 8px;
+}
+
+.footer .developer {
+    margin-top: 25px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.developer strong {
+    color: var(--orange);
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navigation {
+        gap: 16px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .header {
+        padding: 10px 5%;
+    }
+
+    .brand img {
+        width: 85px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        background: #111111;
+        padding: 25px;
+        gap: 20px;
+        border-bottom: 2px solid var(--orange);
+    }
+
+    .navigation.open {
+        display: flex;
+    }
+
+    .navigation .nav-button {
+        text-align: center;
+    }
+
+    .hero {
+        min-height: 80vh;
+        padding: 70px 6%;
+        background-position: 65% center;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(0,0,0,0.88),
+            rgba(0,0,0,0.55)
+        );
+    }
+
+    .hero h1 {
+        font-size: 48px;
+        letter-spacing: -1px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .services-preview {
+        padding: 65px 6%;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-section {
+        padding: 60px 6%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+  }
