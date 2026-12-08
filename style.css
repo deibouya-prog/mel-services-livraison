@@ -415,3 +415,16 @@ a {
         transition: none !important;
     }
   }
+
+/* SERVICES PAGE BACKGROUND */
+
+.services-hero {
+    background-image: url("services-hero.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.process-section {
+    background: #080808;
+}
