@@ -428,3 +428,57 @@ a {
 .process-section {
     background: #080808;
 }
+
+/* PREMIUM SERVICES DESIGN */
+
+.services-hero + .services-preview {
+    background:
+        linear-gradient(
+            rgba(255,255,255,0.30),
+            rgba(255,255,255,0.45)
+        ),
+        url("mel-delivery.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 100px 7%;
+}
+
+.services-hero + .services-preview h2 {
+    color: #ffffff;
+    text-shadow: 0 2px 12px #222;
+}
+
+.services-hero + .services-preview h2 span {
+    color: #ff7900;
+}
+
+.services-hero + .services-preview .service-card {
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.services-hero + .services-preview .service-card h3 {
+    color: #181818;
+}
+
+.services-hero + .services-preview .service-card p {
+    color: #444444;
+}
+
+.services-hero + .services-preview .service-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff7900;
+}
+
+@media (max-width: 768px) {
+    .services-hero + .services-preview {
+        padding: 65px 6%;
+        background-position: center;
+    }
+}
