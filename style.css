@@ -482,3 +482,19 @@ a {
         background-position: center;
     }
 }
+
+/* SERVICE CARD IMAGES */
+
+.service-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-image {
+    transform: scale(1.03);
+}
