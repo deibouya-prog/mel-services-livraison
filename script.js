@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* TARIFS OFFICIELS */
 
-    const zones = {
+        const zones = window.melDeliveryZones = {
 
         A: {
             price: 1000,
