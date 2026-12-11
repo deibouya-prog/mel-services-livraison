@@ -38,3 +38,314 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+/* =====================================
+   MEL SERVICES - CALCULATEUR DE TARIFS
+===================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const quartierSelect = document.getElementById("quartier-select");
+    const quartierList = document.getElementById("quartier-list");
+    const zoneLabel = document.getElementById("zone-label");
+    const tarifPrice = document.getElementById("tarif-price");
+    const tarifLocation = document.getElementById("tarif-location");
+    const whatsappButton = document.getElementById("tarif-whatsapp");
+    const zoneCards = document.querySelectorAll(".zone-card");
+
+    if (!quartierSelect || !quartierList || !tarifPrice ||
+        !tarifLocation || !whatsappButton || !zoneLabel) return;
+
+    /* TARIFS OFFICIELS */
+
+    const zones = {
+
+        A: {
+            price: 1000,
+            quartiers: [
+                "Mairie Centrale",
+                "Trésor public",
+                "OCH",
+                "CHU",
+                "CCF",
+                "Plateau ville",
+                "Marché Poto-Poto",
+                "Rond-point Moungali",
+                "Loutassi",
+                "Batignole",
+                "Préfecture",
+                "La poudrière",
+                "Diata",
+                "Ouenzé",
+                "Mpila"
+            ]
+        },
+
+        B: {
+            price: 1500,
+            quartiers: [
+                "Château d’eau",
+                "Talangaï",
+                "Makeleke",
+                "Moukondo",
+                "Bacongo",
+                "Bifouiti",
+                "La glacière",
+                "Mpissa",
+                "Mayité",
+                "Rond-point Mouhoumi",
+                "Matour"
+            ]
+        },
+
+        C: {
+            price: 2000,
+            quartiers: [
+                "La Base",
+                "Pont du Djoué",
+                "OMS",
+                "Mansimou",
+                "Mafouta",
+                "Madibou",
+                "Kinsoundi",
+                "PK",
+                "Mairie de Mfilou",
+                "Nkombo",
+                "Massengo",
+                "Cité de 17",
+                "Petit Chose"
+            ]
+        },
+
+        D: {
+            price: 2500,
+            quartiers: [
+                "Kombé",
+                "Mbono",
+                "Mayanga B52",
+                "Sadelmi",
+                "Manianga",
+                "Makaba Ndilou",
+                "Soprogie",
+                "Ngamakoso"
+            ]
+        },
+
+        E: {
+            price: null,
+            quartiers: [
+                "Mayanga Agri Congo",
+                "Nganga Lingolo",
+                "Académie",
+                "Domaine",
+                "Djiri",
+                "Kintélé",
+                "Igné"
+            ],
+
+            individualPrices: {
+                "Mayanga Agri Congo": 3000,
+                "Nganga Lingolo": 3500,
+                "Académie": 3500,
+                "Domaine": 3000,
+                "Djiri": 3500,
+                "Kintélé": 3500,
+                "Igné": 5000
+            }
+        }
+
+    };
+
+    let currentZone = "A";
+    let currentQuartier = "";
+
+    /* FORMAT DU PRIX */
+
+    function formatPrice(price) {
+        return new Intl.NumberFormat("fr-FR")
+            .format(price) + " FCFA";
+    }
+
+    /* CALCUL DU TARIF */
+
+    function getPrice() {
+
+        const zone = zones[currentZone];
+
+        if (currentZone === "E") {
+            return zone.individualPrices[currentQuartier] ?? null;
+        }
+
+        return zone.price;
+    }
+
+    /* AFFICHAGE DU RÉSULTAT */
+
+    function updatePrice() {
+
+        const price = getPrice();
+
+        tarifPrice.textContent = price === null
+            ? "3 000 à 5 000 FCFA"
+            : formatPrice(price);
+
+        tarifLocation.textContent = currentQuartier
+            ? `Zone ${currentZone} · ${currentQuartier}`
+            : `Zone ${currentZone}`;
+
+        whatsappButton.disabled = !currentQuartier || price === null;
+
+        quartierList.querySelectorAll("button").forEach(button => {
+
+            const selected = button.dataset.quartier === currentQuartier;
+
+            button.classList.toggle("active", selected);
+            button.setAttribute("aria-pressed", String(selected));
+
+        });
+
+        const resultNote = whatsappButton.parentElement.querySelector("small");
+
+        if (resultNote) {
+            resultNote.textContent = currentQuartier
+                ? "Votre tarif est prêt. Commandez via WhatsApp."
+                : "Sélectionnez votre quartier pour commander.";
+        }
+
+    }
+
+    /* CHOIX DU QUARTIER */
+
+    function selectQuartier(quartier) {
+
+        if (!zones[currentZone].quartiers.includes(quartier)) {
+            quartier = "";
+        }
+
+        currentQuartier = quartier;
+        quartierSelect.value = quartier;
+
+        updatePrice();
+
+    }
+
+    /* AFFICHAGE DES QUARTIERS */
+
+    function loadQuartiers() {
+
+        quartierSelect.innerHTML = "";
+        quartierList.innerHTML = "";
+
+        const defaultOption = document.createElement("option");
+
+        defaultOption.value = "";
+        defaultOption.textContent = "Sélectionner un quartier";
+
+        quartierSelect.appendChild(defaultOption);
+
+        zoneLabel.textContent =
+            `Quartiers desservis — Zone ${currentZone}`;
+
+        zones[currentZone].quartiers.forEach(quartier => {
+
+            const option = document.createElement("option");
+
+            option.value = quartier;
+            option.textContent = quartier;
+
+            quartierSelect.appendChild(option);
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.dataset.quartier = quartier;
+            button.textContent = quartier;
+            button.setAttribute("aria-pressed", "false");
+
+            button.addEventListener("click", () => {
+                selectQuartier(quartier);
+            });
+
+            quartierList.appendChild(button);
+
+        });
+
+        updatePrice();
+
+    }
+
+    /* CHANGEMENT DE ZONE */
+
+    zoneCards.forEach(card => {
+
+        card.addEventListener("click", () => {
+
+            const selectedZone = card.dataset.zone;
+
+            if (!zones[selectedZone]) return;
+
+            currentZone = selectedZone;
+            currentQuartier = "";
+
+            zoneCards.forEach(item => {
+
+                const selected = item.dataset.zone === currentZone;
+
+                item.classList.toggle("active", selected);
+                item.setAttribute("aria-pressed", String(selected));
+
+            });
+
+            loadQuartiers();
+
+        });
+
+    });
+
+    /* MENU DÉROULANT */
+
+    quartierSelect.addEventListener("change", () => {
+
+        selectQuartier(quartierSelect.value);
+
+    });
+
+    /* COMMANDE WHATSAPP */
+
+    whatsappButton.addEventListener("click", () => {
+
+        const price = getPrice();
+
+        if (!currentQuartier || price === null) return;
+
+        const phone = "242067260980";
+
+        const message = [
+            "Bonjour MEL Services Livraison,",
+            "",
+            "Je souhaite commander une livraison.",
+            "",
+            `Zone : ${currentZone}`,
+            `Quartier : ${currentQuartier}`,
+            `Tarif : ${formatPrice(price)}`,
+            "",
+            "Adresse de départ : ",
+            "Adresse de destination : ",
+            "Type de colis : ",
+            "",
+            "Merci."
+        ].join("\n");
+
+        const url =
+            `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+        window.open(url, "_blank", "noopener,noreferrer");
+
+    });
+
+    /* INITIALISATION */
+
+    loadQuartiers();
+
+});
+                          
