@@ -347,3 +347,225 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
                           
+
+/* =====================================
+   MEL SERVICES - COMMANDE DE LIVRAISON
+===================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const form = document.getElementById("commande-form");
+
+    if (!form) return;
+
+    const zones = window.melDeliveryZones;
+
+    if (!zones) {
+        form.addEventListener("submit", event => {
+            event.preventDefault();
+            alert("Le calculateur est indisponible. Veuillez nous contacter.");
+        });
+        return;
+    }
+
+    const zoneSelect = document.getElementById("delivery-zone");
+    const quartierSelect = document.getElementById("delivery-quartier");
+    const priceDisplay = document.getElementById("commande-price");
+    const locationDisplay = document.getElementById("commande-location");
+    const dateInput = document.getElementById("delivery-date");
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    /* DATE MINIMALE - BRAZZAVILLE */
+
+    const today = new Intl.DateTimeFormat("fr-CA", {
+        timeZone: "Africa/Brazzaville",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(new Date());
+
+    dateInput.min = today;
+
+    /* FORMAT DU TARIF */
+
+    function formatPrice(price) {
+
+        return new Intl.NumberFormat("fr-FR")
+            .format(price) + " FCFA";
+
+    }
+
+    /* CALCUL DU PRIX */
+
+    function getPrice() {
+
+        const zone = zoneSelect.value;
+        const quartier = quartierSelect.value;
+
+        if (!zones[zone] || !quartier) return null;
+
+        if (!zones[zone].quartiers.includes(quartier)) {
+            return null;
+        }
+
+        if (zone === "E") {
+            return zones.E.individualPrices[quartier] ?? null;
+        }
+
+        return zones[zone].price;
+
+    }
+
+    /* AFFICHAGE DU TARIF */
+
+    function updatePrice() {
+
+        const price = getPrice();
+
+        submitButton.disabled = price === null;
+
+        if (price === null) {
+
+            priceDisplay.textContent = "— FCFA";
+
+            locationDisplay.textContent =
+                "Sélectionnez votre destination.";
+
+            return;
+
+        }
+
+        priceDisplay.textContent = formatPrice(price);
+
+        locationDisplay.textContent =
+            `Zone ${zoneSelect.value} · ${quartierSelect.value}`;
+
+    }
+
+    /* CHARGEMENT DES QUARTIERS */
+
+    function loadQuartiers() {
+
+        const zone = zoneSelect.value;
+
+        quartierSelect.innerHTML = "";
+
+        const placeholder = document.createElement("option");
+
+        placeholder.value = "";
+
+        placeholder.textContent = zones[zone]
+            ? "Sélectionner un quartier"
+            : "Choisissez d'abord une zone";
+
+        quartierSelect.appendChild(placeholder);
+
+        quartierSelect.disabled = !zones[zone];
+
+        if (zones[zone]) {
+
+            zones[zone].quartiers.forEach(quartier => {
+
+                const option = document.createElement("option");
+
+                option.value = quartier;
+                option.textContent = quartier;
+
+                quartierSelect.appendChild(option);
+
+            });
+
+        }
+
+        updatePrice();
+
+    }
+
+    zoneSelect.addEventListener("change", loadQuartiers);
+
+    quartierSelect.addEventListener("change", updatePrice);
+
+    /* RÉCUPÉRATION DES INFORMATIONS */
+
+    function getValue(id) {
+
+        return document.getElementById(id).value.trim();
+
+    }
+
+    /* ENVOI DE LA COMMANDE */
+
+    form.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        if (!form.reportValidity()) return;
+
+        const price = getPrice();
+
+        if (price === null) {
+
+            alert("Veuillez sélectionner votre zone et votre quartier.");
+
+            return;
+
+        }
+
+        const phone = "242067260980";
+
+        const message = [
+
+            "*MEL SERVICES LIVRAISON*",
+            "*NOUVELLE DEMANDE DE LIVRAISON*",
+            "",
+
+            "*01 — INFORMATIONS CLIENT*",
+            `Nom : ${getValue("client-name")}`,
+            `Téléphone : ${getValue("client-phone")}`,
+            "",
+
+            "*02 — RÉCUPÉRATION*",
+            `Adresse : ${getValue("pickup-address")}`,
+            "",
+
+            "*03 — DESTINATION*",
+            `Zone : ${zoneSelect.value}`,
+            `Quartier : ${quartierSelect.value}`,
+            `Adresse : ${getValue("delivery-address")}`,
+            `Destinataire : ${getValue("recipient-name") || "Non renseigné"}`,
+            `Téléphone : ${getValue("recipient-phone") || "Non renseigné"}`,
+            "",
+
+            "*04 — MARCHANDISE*",
+            `Type : ${getValue("delivery-type")}`,
+            `Description : ${getValue("parcel-description")}`,
+            "",
+
+            "*05 — DATE ET HEURE*",
+            `Date souhaitée : ${getValue("delivery-date")}`,
+            `Heure souhaitée : ${getValue("delivery-time") || "Flexible"}`,
+            `Instructions : ${getValue("delivery-notes") || "Aucune"}`,
+            "",
+
+            "*TARIF DE LIVRAISON*",
+            `Montant : ${formatPrice(price)}`,
+            "",
+
+            "Colis déclaré sans argent en espèces ni marchandises interdites.",
+            "",
+            "Merci de confirmer ma demande de livraison."
+
+        ].join("\n");
+
+        const url =
+            `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+        window.open(url, "_blank", "noopener,noreferrer");
+
+    });
+
+    /* INITIALISATION */
+
+    loadQuartiers();
+
+});
