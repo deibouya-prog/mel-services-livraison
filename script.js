@@ -152,7 +152,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
     };
-
+    if (!quartierSelect || !quartierList || !tarifPrice ||
+        !tarifLocation || !whatsappButton || !zoneLabel) return;
     let currentZone = "A";
     let currentQuartier = "";
 
