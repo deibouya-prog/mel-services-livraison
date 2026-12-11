@@ -53,9 +53,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const whatsappButton = document.getElementById("tarif-whatsapp");
     const zoneCards = document.querySelectorAll(".zone-card");
 
-    if (!quartierSelect || !quartierList || !tarifPrice ||
-        !tarifLocation || !whatsappButton || !zoneLabel) return;
-
     /* TARIFS OFFICIELS */
 
         const zones = window.melDeliveryZones = {
