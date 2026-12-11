@@ -1,1 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Commandez votre livraison à Brazzaville avec MEL Services Livraison.">
 
+    <title>Commander | MEL Services Livraison</title>
+
+    <link rel="icon" type="image/png" href="logo2.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <a href="index.html" class="brand">
+            <img src="logo2.png" alt="MEL Services Livraison">
+        </a>
+
+        <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="navigation">
+            <a href="index.html">Accueil</a>
+            <a href="services.html">Nos services</a>
+            <a href="tarifs.html">Tarifs</a>
+            <a href="contact.html">Contact</a>
+            <a href="livraison.html" class="nav-button active">Commander</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero livraison-hero">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    SIMPLE • RAPIDE • FIABLE
+                </span>
+
+                <h1>
+                    Votre livraison, <span>notre priorité.</span>
+                </h1>
+
+                <p>
+                    Commandez votre livraison en quelques
+                    étapes. Notre équipe s'occupe du reste.
+                </p>
+
+                <a href="#commande" class="btn-primary">
+                    Commander maintenant
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- FORMULAIRE -->
+
+        <section class="commande-section" id="commande">
+
+            <span class="section-label">
+                DEMANDE DE LIVRAISON
+            </span>
+
+            <h2>
+                Organisons votre <span>livraison.</span>
+            </h2>
+
+            <p class="commande-intro">
+                Complétez les informations ci-dessous
+                pour transmettre votre demande à notre équipe.
+            </p>
+
+            <form id="commande-form" class="commande-form">
+
+                <!-- INFORMATIONS CLIENT -->
+
+                <div class="commande-step">
+
+                    <span class="step-number">01</span>
+
+                    <h3>Vos informations</h3>
+
+                    <div class="commande-grid">
+
+                        <div class="form-group">
+
+                            <label for="client-name">
+                                Nom complet *
+                            </label>
+
+                            <input type="text"
+                                   id="client-name"
+                                   autocomplete="name"
+                                   placeholder="Votre nom complet"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="client-phone">
+                                Téléphone *
+                            </label>
+
+                            <input type="tel"
+                                   id="client-phone"
+                                   autocomplete="tel"
+                                   placeholder="+242..."
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ADRESSE DE DÉPART -->
+
+                <div class="commande-step">
+
+                    <span class="step-number">02</span>
+
+                    <h3>Adresse de récupération</h3>
+
+                    <div class="form-group">
+
+                        <label for="pickup-address">
+                            Adresse complète de départ *
+                        </label>
+
+                        <textarea id="pickup-address"
+                                  rows="3"
+                                  placeholder="Quartier, rue, numéro et point de repère"
+                                  required></textarea>
+
+                    </div>
+
+                </div>
+
+                <!-- DESTINATION -->
+
+                <div class="commande-step">
+
+                    <span class="step-number">03</span>
+
+                    <h3>Destination de livraison</h3>
+
+                    <div class="commande-grid">
+
+                        <div class="form-group">
+
+                            <label for="delivery-zone">
+                                Zone de livraison *
+                            </label>
+
+                            <select id="delivery-zone" required>
+
+                                <option value="">
+                                    Sélectionner une zone
+                                </option>
+
+                                <option value="A">
+                                    Zone A — 1 000 FCFA
+                                </option>
+
+                                <option value="B">
+                                    Zone B — 1 500 FCFA
+                                </option>
+
+                                <option value="C">
+                                    Zone C — 2 000 FCFA
+                                </option>
+
+                                <option value="D">
+                                    Zone D — 2 500 FCFA
+                                </option>
+
+                                <option value="E">
+                                    Zone E — 3 000 à 5 000 FCFA
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="delivery-quartier">
+                                Quartier *
+                            </label>
+
+                            <select id="delivery-quartier" required disabled>
+
+                                <option value="">
+                                    Choisissez d'abord une zone
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="delivery-address">
+                            Adresse complète de destination *
+                        </label>
+
+                        <textarea id="delivery-address"
+                                  rows="3"
+                                  placeholder="Rue, numéro et point de repère"
+                                  required></textarea>
+
+                    </div>
+
+                    <div class="commande-grid">
+
+                        <div class="form-group">
+
+                            <label for="recipient-name">
+                                Nom du destinataire
+                            </label>
+
+                            <input type="text"
+                                   id="recipient-name"
+                                   placeholder="Nom du destinataire">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="recipient-phone">
+                                Téléphone du destinataire
+                            </label>
+
+                            <input type="tel"
+                                   id="recipient-phone"
+                                   placeholder="+242...">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- TYPE DE COLIS -->
+
+                <div class="commande-step">
+
+                    <span class="step-number">04</span>
+
+                    <h3>Que souhaitez-vous livrer ?</h3>
+
+                    <div class="form-group">
+
+                        <label for="delivery-type">
+                            Type de marchandise *
+                        </label>
+
+                        <select id="delivery-type" required>
+
+                            <option value="">
+                                Sélectionner un service
+                            </option>
+
+                            <option>Documents et courriers</option>
+                            <option>Livraison de gaz</option>
+                            <option>Vêtements et accessoires</option>
+                            <option>Repas et restauration</option>
+                            <option>Produits pharmaceutiques</option>
+                            <option>Produits cosmétiques</option>
+                            <option>Colis et marchandises</option>
+                            <option>Autre marchandise autorisée</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="parcel-description">
+                            Description du colis *
+                        </label>
+
+                        <textarea id="parcel-description"
+                                  rows="3"
+                                  placeholder="Quantité, contenu, poids approximatif..."
+                                  required></textarea>
+
+                    </div>
+
+                </div>
+
+                <!-- DATE ET HEURE -->
+
+                <div class="commande-step">
+
+                    <span class="step-number">05</span>
+
+                    <h3>Quand souhaitez-vous être livré ?</h3>
+
+                    <div class="commande-grid">
+
+                        <div class="form-group">
+
+                            <label for="delivery-date">
+                                Date souhaitée *
+                            </label>
+
+                            <input type="date"
+                                   id="delivery-date"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="delivery-time">
+                                Heure souhaitée
+                            </label>
+
+                            <input type="time"
+                                   id="delivery-time">
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="delivery-notes">
+                            Instructions supplémentaires
+                        </label>
+
+                        <textarea id="delivery-notes"
+                                  rows="4"
+                                  placeholder="Informations utiles pour notre livreur..."></textarea>
+
+                    </div>
+
+                </div>
+
+                <!-- RÉCAPITULATIF -->
+
+                <div class="commande-summary">
+
+                    <span>VOTRE TARIF DE LIVRAISON</span>
+
+                    <h2 id="commande-price">— FCFA</h2>
+
+                    <p id="commande-location">
+                        Sélectionnez votre destination.
+                    </p>
+
+                    <p class="commande-notice">
+                        Votre demande sera confirmée par
+                        notre équipe selon la disponibilité
+                        et les conditions de transport.
+                    </p>
+
+                    <label class="commande-consent">
+
+                        <input type="checkbox"
+                               id="commande-consent"
+                               required>
+
+                        <span>
+                            Je confirme que mon colis ne
+                            contient pas d'argent en espèces
+                            ni de marchandises interdites.
+                            J'accepte de transmettre mes
+                            informations via WhatsApp pour
+                            le traitement de ma demande.
+                        </span>
+
+                    </label>
+
+                    <button type="submit" class="btn-primary">
+                        Envoyer ma demande via WhatsApp
+                    </button>
+
+                    <p class="commande-note">
+                        Aucun paiement en ligne requis.
+                    </p>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- CONTACT -->
+
+        <section class="cta-section">
+
+            <h2>Besoin d'assistance ?</h2>
+
+            <p>
+                Notre équipe est à votre disposition
+                pour vous accompagner.
+            </p>
+
+            <a href="https://wa.me/242067260980"
+               class="btn-primary"
+               target="_blank"
+               rel="noopener noreferrer">
+                Contactez-nous
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <img src="logo2.png" alt="MEL Services Livraison">
+
+        <p>La satisfaction du client avant tout.</p>
+
+        <p>Brazzaville — République du Congo</p>
+
+        <p>
+            © 2026 Mel Services Livraison.
+            Tous droits réservés.
+        </p>
+
+        <p class="developer">
+            Designed &amp; Developed by
+            <strong>GODZYA GROUP</strong>
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
