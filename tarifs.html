@@ -1,1 +1,253 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consultez les zones et tarifs de livraison de MEL Services Livraison à Brazzaville.">
+
+    <title>Zones et tarifs | MEL Services Livraison</title>
+
+    <link rel="icon" type="image/png" href="logo2.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="index.html" class="brand">
+            <img src="logo2.png" alt="MEL Services Livraison">
+        </a>
+
+        <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="navigation">
+            <a href="index.html">Accueil</a>
+            <a href="services.html">Nos services</a>
+            <a href="tarifs.html" class="active">Tarifs</a>
+            <a href="contact.html">Contact</a>
+            <a href="livraison.html" class="nav-button">Commander</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero tarifs-hero">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    BRAZZAVILLE • RÉPUBLIQUE DU CONGO
+                </span>
+
+                <h1>Zones &amp; <span>Tarifs.</span></h1>
+
+                <p>
+                    Des tarifs clairs et adaptés à votre
+                    quartier de destination.
+                </p>
+
+                <a href="#calculateur" class="btn-primary">
+                    Calculer mon tarif
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- CALCULATEUR -->
+
+        <section class="tarifs-section" id="calculateur">
+
+            <span class="section-label">
+                NOS ZONES DE LIVRAISON
+            </span>
+
+            <h2>
+                Combien coûte votre <span>livraison ?</span>
+            </h2>
+
+            <p class="tarifs-intro">
+                Sélectionnez votre zone puis votre quartier
+                pour connaître votre tarif de livraison.
+            </p>
+
+            <div class="tarif-calculator">
+
+                <h3>01 — Sélectionnez votre zone</h3>
+
+                <div class="zone-grid">
+
+                    <button type="button" class="zone-card active" data-zone="A" aria-pressed="true">
+                        <span>ZONE A</span>
+                        <strong>1 000</strong>
+                        <small>FCFA</small>
+                    </button>
+
+                    <button type="button" class="zone-card" data-zone="B" aria-pressed="false">
+                        <span>ZONE B</span>
+                        <strong>1 500</strong>
+                        <small>FCFA</small>
+                    </button>
+
+                    <button type="button" class="zone-card" data-zone="C" aria-pressed="false">
+                        <span>ZONE C</span>
+                        <strong>2 000</strong>
+                        <small>FCFA</small>
+                    </button>
+
+                    <button type="button" class="zone-card" data-zone="D" aria-pressed="false">
+                        <span>ZONE D</span>
+                        <strong>2 500</strong>
+                        <small>FCFA</small>
+                    </button>
+
+                    <button type="button" class="zone-card zone-large" data-zone="E" aria-pressed="false">
+                        <span>ZONE E</span>
+                        <strong>3 000 à 5 000</strong>
+                        <small>FCFA</small>
+                    </button>
+
+                </div>
+
+                <div class="quartier-section">
+
+                    <h3>02 — Choisissez votre quartier</h3>
+
+                    <label for="quartier-select">
+                        Quartier de destination
+                    </label>
+
+                    <select id="quartier-select">
+                        <option value="">
+                            Sélectionner un quartier
+                        </option>
+                    </select>
+
+                    <p id="zone-label">
+                        Quartiers desservis — Zone A
+                    </p>
+
+                    <div id="quartier-list" class="quartier-list"></div>
+
+                </div>
+
+                <!-- RÉSULTAT -->
+
+                <div class="tarif-result" aria-live="polite">
+
+                    <span>VOTRE TARIF DE LIVRAISON</span>
+
+                    <h2 id="tarif-price">1 000 FCFA</h2>
+
+                    <p id="tarif-location">Zone A</p>
+
+                    <button type="button" id="tarif-whatsapp" class="btn-primary" disabled>
+                        Commander via WhatsApp
+                    </button>
+
+                    <small>
+                        Sélectionnez votre quartier pour commander.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INFORMATIONS -->
+
+        <section class="tarifs-information">
+
+            <span class="section-label">
+                BON À SAVOIR
+            </span>
+
+            <h2>Une livraison en toute <span>confiance.</span></h2>
+
+            <div class="tarifs-info-grid">
+
+                <article class="tarifs-info-card">
+                    <h3>Tarifs par quartier</h3>
+                    <p>
+                        Le tarif dépend de votre zone
+                        et de votre quartier de destination.
+                    </p>
+                </article>
+
+                <article class="tarifs-info-card">
+                    <h3>Commande simplifiée</h3>
+                    <p>
+                        Sélectionnez votre destination et
+                        contactez-nous directement via WhatsApp.
+                    </p>
+                </article>
+
+                <article class="tarifs-info-card">
+                    <h3>Conditions de livraison</h3>
+                    <p>
+                        Nous transportons les marchandises
+                        autorisées. Le transport d'argent
+                        en espèces est exclu.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+
+        <section class="cta-section">
+
+            <h2>Votre quartier ne figure pas dans la liste ?</h2>
+
+            <p>
+                Contactez-nous pour obtenir plus d'informations.
+            </p>
+
+            <a href="https://wa.me/242067260980"
+               class="btn-primary"
+               target="_blank"
+               rel="noopener noreferrer">
+                Contactez-nous
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <img src="logo2.png" alt="MEL Services Livraison">
+
+        <p>La satisfaction du client avant tout.</p>
+
+        <p>Brazzaville — République du Congo</p>
+
+        <p>
+            © 2026 MEL Services Livraison.
+            Tous droits réservés.
+        </p>
+
+        <p class="developer">
+            Designed &amp; Developed by
+            <strong>GODZYA GROUP</strong>
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+  </html>
+  
